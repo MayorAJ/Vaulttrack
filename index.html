@@ -8,14 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-    <script>
-        // Apply the saved theme before first paint so light mode does not flash dark
-        try { if (localStorage.getItem('vaultTrackTheme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
-    </script>
 
     <style>
-        :root{--bg:#111114;--line:#26262c;--ink:#f2f2ee;--grey:#7f7f88;--good:#5fd38d;--bad:#f2766b;--btn:#e8b4a0;--btnt:#2a1410;--logo:#e8b4a0;--logoon:#2a1410;--focus:#e8b4a0;--eq:#e8b4a0;color-scheme:dark}
-        :root[data-theme="light"]{--bg:#f5efe9;--line:#e2d6cc;--ink:#1d1512;--grey:#6b5f58;--good:#187c49;--bad:#c23a2e;--btn:#1d1512;--btnt:#f5efe9;--logo:#c8814a;--logoon:#f5efe9;--focus:#1d1512;--eq:#b0662f;color-scheme:light}
+        :root{--bg:#111114;--line:#26262c;--ink:#f2f2ee;--grey:#7f7f88;--good:#5fd38d;--bad:#f2766b;--btn:#e8b4a0;--btnt:#2a1410;--focus:#e8b4a0;--eq:#e8b4a0;color-scheme:dark}
         :root{--ul:color-mix(in srgb,var(--grey) 75%,var(--bg))}
 
         .sw1{background:radial-gradient(90% 120% at 90% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 45%),radial-gradient(60% 90% at 10% 100%,rgba(200,129,74,.55),rgba(200,129,74,0) 60%),conic-gradient(from 200deg at 40% 60%,#f3f0ee,#f2c6c0,#e8b4a0,#f6e3c8,#e0a08a,#f3f0ee,#f2c6c0)}
@@ -42,7 +37,6 @@
         .brand{display:flex;align-items:center;gap:8px;font-size:18px;letter-spacing:-.03em;line-height:1}
         .brand svg{width:26px;height:26px;flex:none}
         .brand b{font-weight:700}
-        :root[data-theme="light"] .brand .mark{fill:var(--logo)}
         .brand span{font-weight:400;color:var(--grey)}
         .acts{display:flex;gap:8px}
         .btn{height:34px;padding:0 12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace;background:transparent;color:var(--ink);border:1px solid var(--line);white-space:nowrap}
@@ -153,8 +147,6 @@
         /* Footer */
         .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font:400 12px/1 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
         .foot .where{display:inline-flex;align-items:center;gap:6px}
-        .tt{height:30px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--grey);font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace}
-        .tt:hover{color:var(--ink)}
 
         /* Add platform modal */
         .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6)}
@@ -178,7 +170,7 @@
         }
 
         @media (prefers-reduced-motion:no-preference){
-            .btn,.tt,.mo,.del{transition:background-color .15s,color .15s}
+            .btn,.mo,.del{transition:background-color .15s,color .15s}
             .tfill{transition:width .3s ease}
             .tick{transition:left .3s ease}
         }
@@ -294,7 +286,6 @@
                 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
                 On this device only
             </span>
-            <button type="button" class="tt" id="themeToggle" onclick="toggleTheme()">Light mode</button>
         </footer>
     </div>
 
@@ -345,7 +336,6 @@
         // Initialize
         document.addEventListener('DOMContentLoaded', () => {
             loadFromStorage();
-            applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
             renderMonthTabs();
             renderDashboard();
 
@@ -374,21 +364,6 @@
                     if (typeof p.startMonth !== 'number') p.startMonth = 0;
                 });
             }
-        }
-
-        // Theme (stored under its own key, never inside vaultTrackData)
-        function applyTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            const btn = document.getElementById('themeToggle');
-            btn.textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
-            btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-            drawTrends();
-        }
-
-        function toggleTheme() {
-            const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-            try { localStorage.setItem('vaultTrackTheme', next); } catch (e) {}
-            applyTheme(next);
         }
 
         // Month Navigation
