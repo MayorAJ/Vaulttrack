@@ -672,37 +672,54 @@
             renderInflation();
         }
 
+        // A platform that has held money and closed the previous month at ₦0 was emptied, so from the month after it
+        // is not listed. Display only: nothing saved changes, and it shows again by itself if an earlier edit leaves
+        // money in it. A platform opened at ₦0 that has never held money stays listed.
+        function isClosedIn(platform, month) {
+            if (month <= platform.startMonth) return false;
+            if (Math.abs(calculateMonthBalance(platform, month - 1)) > 0.005) return false;
+            for (let j = platform.startMonth; j < month; j++) {
+                const d = platform.data[j];
+                if (d.initial + d.additional > 0) return true;
+            }
+            return false;
+        }
+
         function paintDashboard() {
             const container = document.getElementById('platformsList');
             const emptyState = document.getElementById('emptyState');
+            const month = state.currentMonth;
 
-            // Only show platforms that already existed by the selected month
-            const visible = state.platforms.filter(p => p.startMonth <= state.currentMonth);
+            // Platforms that already existed by the selected month count in the totals; emptied ones are not listed
+            const active = state.platforms.filter(p => p.startMonth <= month);
+            const visible = active.filter(p => !isClosedIn(p, month));
             if (!visible.some(p => p.id === openId)) openId = null;
             if (!visible.some(p => p.id === quickId)) quickId = null;
+
+            let totalBalance = 0;
+            let totalInterest = 0;
+            active.forEach(platform => {
+                totalBalance += calculateMonthBalance(platform, month);
+                totalInterest += platform.data[month].interest;
+            });
 
             if (visible.length === 0) {
                 container.innerHTML = '';
                 emptyState.hidden = false;
                 document.getElementById('emptyText').textContent = state.platforms.length === 0
                     ? 'No platforms yet.'
-                    : 'No platforms in this month yet.';
+                    : active.length === 0
+                        ? 'No platforms in this month yet.'
+                        : 'Every platform was emptied before this month.';
                 document.getElementById('emptyTag').hidden = state.platforms.length !== 0;
-                updateSummary(0, 0, 0);
+                if (active.length === 0) updateSummary(0, 0, 0);
+                else updateSummary(totalBalance, totalInterest, calculateWeightedAPY(active, month));
                 return;
             }
 
             emptyState.hidden = true;
-
-            let totalBalance = 0;
-            let totalInterest = 0;
-            visible.forEach(platform => {
-                totalBalance += calculateMonthBalance(platform, state.currentMonth);
-                totalInterest += platform.data[state.currentMonth].interest;
-            });
-
             container.innerHTML = visible.map(boxMarkup).join('');
-            const weightedAPY = calculateWeightedAPY(visible, state.currentMonth);
+            const weightedAPY = calculateWeightedAPY(active, month);
             updateSummary(totalBalance, totalInterest, weightedAPY);
         }
 
@@ -989,7 +1006,7 @@
             const rows = active.map(p => {
                 const balance = calculateMonthBalance(p, m);
                 const apy = calculateAPY(p, m);
-                return { name: p.name, balance, apy, perHour: apy > 0 ? balance * Math.log(1 + apy / 100) / HOURS : 0 };
+                return { name: p.name, balance, apy, perHour: apy > 0 ? balance * Math.log(1 + apy / 100) / HOURS : 0, listed: !isClosedIn(p, m) };
             });
             const balance = rows.reduce((sum, r) => sum + r.balance, 0);
             return {
@@ -1041,7 +1058,7 @@
                 <div class="dl sum"><span>Net so far</span><b class="dS ${net >= 0 ? 'good' : 'bad'}"></b></div>
                 <p class="dnote">Inflation at ${state.inflationRate}% a year slowly wears down what your ${naira(f.balance)} can buy. Your interest works against that.</p>`;
             document.getElementById('dInt').innerHTML = `
-                <h4>Where it comes from</h4>` + f.rows.map(r => `
+                <h4>Where it comes from</h4>` + f.rows.filter(r => r.listed).map(r => `
                 <div class="pi"><div class="r1"><span>${escapeHTML(r.name)}</span><b class="good">${signedNaira(r.perHour)}/hr</b></div><div class="r2">${naira(r.balance)} earning ${r.apy.toFixed(2)}% a year</div></div>`).join('') + `
                 <div class="dl"><span>Total, per hour</span><b class="good">${signedNaira(f.earn)}</b></div>
                 <div class="dl"><span>Time since you opened</span><b class="dT"></b></div>

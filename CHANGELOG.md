@@ -15,6 +15,7 @@ Changes
 - Grey text inside the platform boxes is a little lighter, so it stays readable on the boxes' gold glow
 - The browser tab icon is solid gold to match the logo
 - Trends no longer has hover scrubbing, the crosshair or the above and below inflation shading
+- Platforms that reach ₦0 stop appearing in later months. Nothing is deleted
 Fixes
 - No month can go below zero. A withdrawal, or lowering interest or an opening balance, is capped at the lowest value that keeps that month and every later month at zero or above, with a short message naming the month it protects. Raising a value is never capped
 - A month already below zero in data saved earlier is left as it is. Values that affect it can only stay the same or go up
