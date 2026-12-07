@@ -711,7 +711,7 @@
         let quickId = null;   // box showing the quick deposit or withdrawal entry
 
         function moneyField(id, field, label, value, name, extra) {
-            const commit = field === 'additional' ? `commitAdditional('${id}', this.value)` : `updatePlatformData('${id}', '${field}', this.value)`;
+            const commit = field === 'additional' ? `commitAdditional('${id}', this.value)` : `commitEntry('${id}', '${field}', this.value)`;
             return `<label class="bf"><span class="lab">${label}</span><span class="money"><span class="cur" aria-hidden="true">₦</span><input type="number" step="0.01" class="in" data-k="${id}:${field}"
                                 value="${value}"
                                 onchange="${commit}"
@@ -766,11 +766,15 @@
                     </div>`;
         }
 
-        // Withdrawal cap: a withdrawal never takes a month's balance below 0, so additional >= -(initial + interest).
-        // Every deposit or withdrawal entry commits through here; updatePlatformData itself is unchanged.
-        // base is the month's existing entry when the amount adds to it (quick entry): a deposit is then never
-        // capped, and the message names what was available for that action.
+        // No month may go below zero. Lowering a month's value by d lowers that month's closing balance by d and,
+        // through carryForward, every later month's closing balance by the same d. So the lowest a value may go is
+        // its old value minus the smallest closing balance from this month through December. Raising is never capped.
+        // A month already below zero (data saved before this rule) lets a value stay or go up, never lower.
+        // Every edit field and the quick Deposit and Withdraw commit through here; updatePlatformData and carryForward
+        // are unchanged. base is the month's existing deposit or withdrawal when a quick entry adds to it, so the
+        // message names what was available for that action.
         let capTimer = null;
+        const cents = (v) => Math.round(v * 100) / 100;
 
         function setCapNote(text) {
             clearTimeout(capTimer);
@@ -778,22 +782,53 @@
             if (text) capTimer = setTimeout(() => setCapNote(''), 6000);
         }
 
-        function commitAdditional(id, rawValue, base) {
+        // The lowest value a field may take in the selected month, and the month that sets it: the earliest month
+        // with the smallest closing balance. Balances are read on a carried-forward copy, as the edit will leave them.
+        function lowestAllowed(platform, field) {
+            const copy = JSON.parse(JSON.stringify(platform));
+            carryForward(copy);
+            let low = Infinity;
+            let month = state.currentMonth;
+            for (let k = state.currentMonth; k < 12; k++) {
+                const closing = cents(calculateMonthBalance(copy, k));
+                if (closing < low) {
+                    low = closing;
+                    month = k;
+                }
+            }
+            return { value: cents(copy.data[state.currentMonth][field] - Math.max(0, low)), month, low };
+        }
+
+        function capMessage(platform, field, lowest, base) {
+            const month = months[lowest.month];
+            const fix = lowest.month === state.currentMonth ? "Adjust this month's withdrawal first." : 'Adjust the later withdrawal first.';
+            if (lowest.low < 0) return `${month} is already below zero, so this can only stay the same or go up. ${fix}`;
+            if (field === 'additional' && (base !== undefined || lowest.value <= 0)) {
+                const available = formatMoney(Math.max(0, cents((base === undefined ? 0 : base) - lowest.value)));
+                return lowest.month === state.currentMonth
+                    ? `Only ₦${available} is available to withdraw from ${platform.name}. Withdrawal reduced to ₦${available}.`
+                    : `Withdrawing this much would put ${month} below zero. The most you can withdraw here is ₦${available}. ${fix}`;
+            }
+            return `Lowering this would put ${month} below zero. The lowest allowed is ${signedNaira(lowest.value).replace(/^\+/, '')}. ${fix}`;
+        }
+
+        function commitEntry(id, field, rawValue, base) {
             const platform = state.platforms.find(p => p.id === id);
             if (!platform) return;
-            const data = platform.data[state.currentMonth];
-            const cents = (v) => Math.round(v * 100) / 100;
             const wanted = cents(parseFloat(rawValue) || 0);
-            const limit = -Math.max(0, cents(data.initial + data.interest));
-            const floor = base === undefined ? limit : Math.min(cents(base), limit);
+            const lowest = lowestAllowed(platform, field);
             let value = wanted;
             setCapNote('');
-            if (wanted < floor - 0.001) {
-                value = floor;
-                const available = formatMoney(cents((base === undefined ? 0 : base) - floor));
-                setCapNote(`Only ₦${available} is available to withdraw from ${platform.name}. Withdrawal reduced to ₦${available}.`);
+            if (wanted < lowest.value - 0.001) {
+                value = lowest.value;
+                setCapNote(capMessage(platform, field, lowest, base));
             }
-            updatePlatformData(id, 'additional', value);
+            updatePlatformData(id, field, value);
+        }
+
+        // Deposit or withdrawal, from the edit field or the quick entry
+        function commitAdditional(id, rawValue, base) {
+            commitEntry(id, 'additional', rawValue, base);
         }
 
         // The cap message clears on the next edit
