@@ -79,20 +79,50 @@
         .mo:hover{color:var(--ink)}
         .mo.on{color:var(--gold);background:var(--gold-soft)}
 
-        /* Inflation line */
-        .infl{padding:14px 2px 0}
-        .infl-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;font:400 12px/1.5 'IBM Plex Mono',ui-monospace,monospace}
-        .infl-row b{font-weight:500}
-        .gap{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px}
         .good{color:var(--good)}
         .bad{color:var(--bad)}
-        .neutral{color:var(--grey)}
-        .inl{width:8ch;border:0;border-bottom:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font:inherit;text-align:right;padding:0 2px;-moz-appearance:textfield;appearance:textfield}
+
+        /* Inflation view: rate, two expandable frosted tiles, erosion and return needed */
+        .inf-top{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2.15fr);gap:12px;align-items:start;margin-top:16px}
+        .inf-top .card,.stats .card{margin-top:0}
+        .big{display:block;margin-top:10px;font-weight:700;font-size:clamp(30px,7vw,46px);line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+        .big small{font-size:.55em;font-weight:500;color:var(--grey)}
+        .inl{width:4.6ch;border:0;border-bottom:1px solid var(--bub);border-radius:0;background:transparent;color:var(--ink);font:inherit;letter-spacing:inherit;padding:0;-moz-appearance:textfield;appearance:textfield}
         .inl::-webkit-inner-spin-button,.inl::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-        .track{position:relative;height:5px;border-radius:3px;background:var(--line);margin-top:10px}
-        .tfill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#c8814a,#e8b4a0)}
-        .tick{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--ink)}
-        .cap{margin:8px 0 0;font:400 11px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
+        #infGap{margin-top:12px}
+        .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+        .tile{border:1px solid rgba(255,255,255,.22);border-radius:18px;background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 3px rgba(255,255,255,.035),0 0 22px -8px rgba(255,255,255,.22)}
+        .tile .big{font-size:clamp(20px,5.4vw,30px)}
+        .thead{display:block;position:relative;width:100%;text-align:left;background:none;border:0;border-radius:18px;padding:20px 40px 20px 20px}
+        .chev{position:absolute;right:20px;top:24px;width:7px;height:7px;border-right:1.5px solid rgba(255,255,255,.7);border-bottom:1.5px solid rgba(255,255,255,.7);transform:rotate(45deg)}
+        .thead[aria-expanded="true"] .chev{transform:rotate(-135deg);top:28px}
+        .detail{margin:0 20px;padding:12px 0 18px;border-top:1px solid rgba(255,255,255,.12)}
+        .detail h4{margin:0 0 4px;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--grey)}
+        .dl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font:400 12px/1.4 'IBM Plex Mono',ui-monospace,monospace}
+        .dl>span:first-child{color:var(--grey)}
+        .dl b{font-weight:500;white-space:nowrap}
+        .dl.sum{border-bottom:0}
+        .dl.sum b{font-size:13px}
+        .pi{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+        .pi .r1{display:flex;justify-content:space-between;gap:10px;font:500 13px/1.3 'Space Grotesk',sans-serif}
+        .pi .r1 b{font:500 12px 'IBM Plex Mono',ui-monospace,monospace;white-space:nowrap}
+        .pi .r2{margin-top:2px;font:400 11px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
+        .dnote{margin:12px 0 0;font:400 11px/1.5 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
+        .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+        .stats .card{display:flex;flex-direction:column;justify-content:space-between;min-height:210px;border-color:var(--bub)}
+        .stats .big{font-size:32px}
+        .stats .sub{margin-top:14px}
+        .per{display:flex;gap:4px;margin-top:12px}
+        .pb{flex:1;min-width:0;padding:5px 0;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--grey);font:500 11px 'IBM Plex Mono',ui-monospace,monospace}
+        .pb:hover{color:var(--ink);border-color:var(--bub)}
+        .pb.on{background:#f4f4f2;border-color:#f4f4f2;color:#111114}
+        .note{margin:16px 0 0;font:400 11px/1.5 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
+        @media (max-width:560px){.pair{grid-template-columns:1fr}}
+        @media (max-width:820px){
+            .inf-top{grid-template-columns:1fr}
+            .stats{grid-template-columns:1fr}
+            .stats .card{min-height:0;gap:6px}
+        }
 
         /* Platform boxes: packed shows the balance; tap to edit, +/− for a quick entry */
         .boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
@@ -194,8 +224,7 @@
 
         @media (prefers-reduced-motion:no-preference){
             .btn,.mo,.del{transition:background-color .15s,color .15s}
-            .tfill{transition:width .3s ease}
-            .tick{transition:left .3s ease}
+            .chev{transition:transform .2s}
         }
     </style>
 </head>
@@ -231,21 +260,52 @@
 
         <!-- Inflation view -->
         <section class="narrow" id="inflationView" role="tabpanel" aria-labelledby="tabInflation" hidden>
-            <div class="infl">
-                <div class="infl-row">
-                    <div>APY <b id="apyValue">0.00%</b></div>
-                    <div class="gap neutral" id="gapLine">
-                        <span id="gapLead">No interest entered yet ·</span>
-                        <span><input type="number" step="0.01" id="inflationInput" class="inl" placeholder="15.06" aria-labelledby="inflationLabel">%</span>
-                        <span>inflation</span>
+            <div class="inf-top">
+                <div class="card">
+                    <span class="lab" id="inflationLabel">Inflation (YoY)</span>
+                    <span class="big"><input type="number" step="0.01" id="inflationInput" class="inl" placeholder="15.06" aria-labelledby="inflationLabel"><small>%</small></span>
+                    <div class="sub" id="infGap"></div>
+                </div>
+                <div class="pair">
+                    <div class="tile">
+                        <button type="button" class="thead" aria-expanded="false" aria-controls="dNet">
+                            <span class="lab">Net change</span>
+                            <span class="big" id="infSince">₦0.0000</span>
+                            <span class="sub">Since you opened, after inflation</span>
+                            <span class="chev" aria-hidden="true"></span>
+                        </button>
+                        <div class="detail" id="dNet" hidden></div>
+                    </div>
+                    <div class="tile">
+                        <button type="button" class="thead" aria-expanded="false" aria-controls="dInt">
+                            <span class="lab">Interest earned</span>
+                            <span class="big good" id="infEarnSince">₦0.0000</span>
+                            <span class="sub">Since you opened, before inflation</span>
+                            <span class="chev" aria-hidden="true"></span>
+                        </button>
+                        <div class="detail" id="dInt" hidden></div>
                     </div>
                 </div>
-                <div class="track" aria-hidden="true">
-                    <div class="tfill" id="apyFill" style="width:0%"></div>
-                    <div class="tick" id="inflationTick" style="left:0%"></div>
-                </div>
-                <p class="cap" id="inflationLabel">Annual inflation (YoY). NBS headline figure, update monthly.</p>
             </div>
+            <div class="stats">
+                <div class="card">
+                    <span class="lab" id="eLab">Inflation erodes, per hour</span>
+                    <div class="per" id="perE" role="group" aria-label="Erosion period">
+                        <button type="button" class="pb on" data-p="hour" aria-pressed="true">Hour</button><button type="button" class="pb" data-p="day" aria-pressed="false">Day</button><button type="button" class="pb" data-p="week" aria-pressed="false">Week</button><button type="button" class="pb" data-p="month" aria-pressed="false">Month</button><button type="button" class="pb" data-p="year" aria-pressed="false">Year</button>
+                    </div>
+                    <span class="big bad" id="eVal">₦0.00</span>
+                    <div class="sub" id="eSub"></div>
+                </div>
+                <div class="card">
+                    <span class="lab" id="rLab">Return needed, by end of year</span>
+                    <div class="per" id="perR" role="group" aria-label="Return needed period">
+                        <button type="button" class="pb" data-p="day" aria-pressed="false">Day</button><button type="button" class="pb" data-p="week" aria-pressed="false">Week</button><button type="button" class="pb" data-p="month" aria-pressed="false">Month</button><button type="button" class="pb on" data-p="year" aria-pressed="true">Year</button>
+                    </div>
+                    <span class="big" id="rVal">0.00%</span>
+                    <div class="sub" id="rSub"></div>
+                </div>
+            </div>
+            <p class="note">Net = interest earned minus what inflation erodes on your balance. Smoothed from the annual rate, so period figures are an illustration, not a price measurement. Return needed is the break-even return over that period at the current inflation rate. Full history is in Trends.</p>
         </section>
 
         <!-- Balance view: balance, month selector and platforms -->
@@ -643,6 +703,7 @@
                     const key = landed && landed.dataset ? landed.dataset.k : null;
                     paintDashboard();
                     drawTrends();
+                    renderInflation();
                     if (key) {
                         const next = document.querySelector(`#platformsList [data-k="${key}"]`);
                         if (next) {
@@ -655,6 +716,7 @@
             }
             paintDashboard();
             drawTrends();
+            renderInflation();
         }
 
         function paintDashboard() {
@@ -879,26 +941,6 @@
             document.getElementById('totalBalance').innerHTML = `₦${whole}<span class="dec">.${decimals}</span>`;
             document.getElementById('interestLine').textContent = totalInterest ? `${signedNaira(totalInterest)} interest this month` : '';
             renderMonthTabs();
-
-            // Inflation line
-            const rate = state.inflationRate;
-            document.getElementById('apyValue').textContent = weightedAPY.toFixed(2) + '%';
-
-            const gapLine = document.getElementById('gapLine');
-            const gapLead = document.getElementById('gapLead');
-            if (weightedAPY === 0) {
-                gapLine.className = 'gap neutral';
-                gapLead.textContent = 'No interest entered yet ·';
-            } else {
-                const over = weightedAPY > rate;
-                gapLine.className = 'gap ' + (over ? 'good' : 'bad');
-                gapLead.textContent = `${Math.abs(weightedAPY - rate).toFixed(2)} pts ${over ? 'over' : 'under'}`;
-            }
-
-            // Track runs 0 to 20%, clamped
-            const pos = (v) => Math.min(Math.max(v / 20, 0), 1) * 100;
-            document.getElementById('apyFill').style.width = pos(weightedAPY) + '%';
-            document.getElementById('inflationTick').style.left = `calc(${pos(rate)}% - 1px)`;
         }
 
         function updateDashboard() {
@@ -927,6 +969,8 @@
                 tab.tabIndex = key === name ? 0 : -1;
             });
             drawTrends();
+            renderInflation();
+            setSinceTimer(name === 'inflation');
         }
 
         document.getElementById('viewTabs').addEventListener('keydown', (e) => {
@@ -940,6 +984,130 @@
             showView(next);
             document.getElementById(TAB_IDS[next]).focus();
         });
+
+        // Inflation view. Figures use the last month with any entry (the selected month when there is none).
+        // Annual rates are spread over a year of 8,760 hours: per hour = balance x ln(1 + rate) / 8760.
+        const HOURS = 8760;
+        const PERIOD_HOURS = { hour: 1, day: 24, week: 168, month: 730, year: 8760 };
+        let erosionPeriod = 'hour';
+        let returnPeriod = 'year';
+        let earnPerHour = 0;
+        let lossPerHour = 0;
+        let sinceTimer = null;
+        const openedAt = performance.now();
+
+        function inflationFigures() {
+            const last = trendSeries().last;
+            const m = last >= 0 ? last : state.currentMonth;
+            const active = state.platforms.filter(p => p.startMonth <= m);
+            const i = state.inflationRate / 100;
+            // Interest per hour, platform by platform; a platform with no positive APY earns 0
+            const rows = active.map(p => {
+                const balance = calculateMonthBalance(p, m);
+                const apy = calculateAPY(p, m);
+                return { name: p.name, balance, apy, perHour: apy > 0 ? balance * Math.log(1 + apy / 100) / HOURS : 0 };
+            });
+            const balance = rows.reduce((sum, r) => sum + r.balance, 0);
+            return {
+                i, rows, balance,
+                earn: rows.reduce((sum, r) => sum + r.perHour, 0),
+                loss: 1 + i > 0 ? balance * Math.log(1 + i) / HOURS : 0,
+                apy: calculateWeightedAPY(active, m)
+            };
+        }
+
+        function elapsedText(ms) {
+            const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+            return (h ? h + 'h ' : '') + (h || m ? m + 'm ' : '') + (s % 60) + 's';
+        }
+
+        function renderInflation() {
+            if (view !== 'inflation') return;
+            const f = inflationFigures();
+            earnPerHour = f.earn;
+            lossPerHour = f.loss;
+            const net = f.earn - f.loss;
+
+            const gap = f.apy - state.inflationRate;
+            const gapLine = document.getElementById('infGap');
+            gapLine.textContent = `Your APY is ${Math.abs(gap).toFixed(2)} pts ${gap >= 0 ? 'over' : 'under'}`;
+            gapLine.className = 'sub ' + (gap >= 0 ? 'good' : 'bad');
+
+            document.getElementById('eLab').textContent = 'Inflation erodes, per ' + erosionPeriod;
+            document.getElementById('eVal').textContent = signedNaira(-f.loss * PERIOD_HOURS[erosionPeriod]);
+            document.getElementById('eSub').textContent = `on ${naira(f.balance)}`;
+
+            // Break-even return by the end of the period at today's inflation, and what the weighted APY gives
+            const h = PERIOD_HOURS[returnPeriod];
+            const need = 1 + f.i > 0 ? (Math.pow(1 + f.i, h / HOURS) - 1) * 100 : 0;
+            const mine = f.apy > 0 ? (Math.pow(1 + f.apy / 100, h / HOURS) - 1) * 100 : 0;
+            const dp = h >= PERIOD_HOURS.month ? 2 : 3;
+            document.getElementById('rLab').textContent = 'Return needed, by end of ' + returnPeriod;
+            document.getElementById('rVal').textContent = need.toFixed(dp) + '%';
+            const rSub = document.getElementById('rSub');
+            rSub.textContent = `You earn ${mine.toFixed(dp)}% over the same period`;
+            rSub.className = 'sub ' + (mine >= need ? 'good' : 'bad');
+
+            document.getElementById('dNet').innerHTML = `
+                <h4>How this is worked out</h4>
+                <div class="dl"><span>Interest earned, per hour</span><b class="good">${signedNaira(f.earn)}</b></div>
+                <div class="dl"><span>Minus inflation, per hour</span><b class="bad">${signedNaira(-f.loss)}</b></div>
+                <div class="dl"><span>Net, per hour</span><b class="${net >= 0 ? 'good' : 'bad'}">${signedNaira(net)}</b></div>
+                <div class="dl"><span>Time since you opened</span><b class="dT"></b></div>
+                <div class="dl sum"><span>Net so far</span><b class="dS ${net >= 0 ? 'good' : 'bad'}"></b></div>
+                <p class="dnote">Inflation at ${state.inflationRate}% a year slowly wears down what your ${naira(f.balance)} can buy. Your interest works against that.</p>`;
+            document.getElementById('dInt').innerHTML = `
+                <h4>Where it comes from</h4>` + f.rows.map(r => `
+                <div class="pi"><div class="r1"><span>${escapeHTML(r.name)}</span><b class="good">${signedNaira(r.perHour)}/hr</b></div><div class="r2">${naira(r.balance)} earning ${r.apy.toFixed(2)}% a year</div></div>`).join('') + `
+                <div class="dl"><span>Total, per hour</span><b class="good">${signedNaira(f.earn)}</b></div>
+                <div class="dl"><span>Time since you opened</span><b class="dT"></b></div>
+                <div class="dl sum"><span>Earned so far</span><b class="dS good"></b></div>
+                <p class="dnote">Each platform's yearly rate is its monthly interest divided by what you put in, times 12. That year is spread across 8,760 hours.</p>`;
+            tickSince();
+        }
+
+        // Counters since the page was opened, 4 decimals
+        function tickSince() {
+            const ms = performance.now() - openedAt;
+            const hours = ms / 3600000;
+            const net = (earnPerHour - lossPerHour) * hours;
+            const earned = earnPerHour * hours;
+            const netEl = document.getElementById('infSince');
+            netEl.textContent = signedNaira(net, 4);
+            netEl.className = 'big ' + (net >= 0 ? 'good' : 'bad');
+            document.getElementById('infEarnSince').textContent = signedNaira(earned, 4);
+            document.querySelectorAll('#dNet .dT, #dInt .dT').forEach(el => { el.textContent = elapsedText(ms); });
+            document.querySelector('#dNet .dS').textContent = signedNaira(net, 4);
+            document.querySelector('#dInt .dS').textContent = signedNaira(earned, 4);
+        }
+
+        // Ticks every 100 ms, only while the Inflation view is showing
+        function setSinceTimer(on) {
+            clearInterval(sinceTimer);
+            sinceTimer = on ? setInterval(tickSince, 100) : null;
+        }
+
+        // Each tile expands in place, independently of the other
+        document.querySelectorAll('#inflationView .thead').forEach(button => button.addEventListener('click', () => {
+            const open = button.getAttribute('aria-expanded') !== 'true';
+            button.setAttribute('aria-expanded', open);
+            document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+        }));
+
+        function wirePeriods(groupId, choose) {
+            document.getElementById(groupId).addEventListener('click', (e) => {
+                const button = e.target.closest('.pb');
+                if (!button) return;
+                choose(button.dataset.p);
+                document.querySelectorAll(`#${groupId} .pb`).forEach(b => {
+                    b.classList.toggle('on', b === button);
+                    b.setAttribute('aria-pressed', b === button);
+                });
+                renderInflation();
+            });
+        }
+        wirePeriods('perE', (p) => { erosionPeriod = p; });
+        wirePeriods('perR', (p) => { returnPeriod = p; });
 
         // Per-month balance, net flow, interest and weighted APY, in one pass over state.
         // Balance and APY reuse calculateMonthBalance and calculateWeightedAPY.
