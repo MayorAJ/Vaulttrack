@@ -176,34 +176,26 @@
         .tab{margin-bottom:-1px;padding:10px 2px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--grey);font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace}
         .tab:hover{color:var(--ink)}
         .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--eq)}
-        .trends{margin-top:16px}
-        .tr-read{min-height:3.2em;font:400 12px/1.6 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
-        .tr-read .l1{color:var(--ink);font-weight:500;font-size:13px}
-        .tr-chart{touch-action:pan-y;-webkit-user-select:none;user-select:none}
-        .tr-chart svg{display:block;width:100%;height:auto}
-        .tr-ax{font:400 11px 'IBM Plex Mono',ui-monospace,monospace;fill:var(--grey)}
-        .tr-ax.faint{opacity:.4}
-        .tr-ax.halo{stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;paint-order:stroke}
-        .tr-cross{stroke:var(--grey);stroke-opacity:.5;stroke-width:1}
-        .tr-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px;font:400 11px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
-        .tr-legend .sw{display:inline-block;width:14px;margin-right:6px;vertical-align:middle;border-top:2px solid var(--eq)}
-        .tr-legend .sw-bar,.tr-legend .sw-good,.tr-legend .sw-bad{height:8px;border:0;border-radius:2px}
-        .tr-legend .sw-bar{background:var(--eq);opacity:.6}
-        .tr-legend .sw-out,.tr-legend .sw-bad{background:var(--bad)}
-        .tr-legend .sw-good{background:var(--good)}
-        .tr-legend .sw-dash{border-top:1.5px dashed var(--grey)}
-        .tr-foot{margin:10px 0 0;font:400 11px/1.5 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
-        .tr-title{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;fill:var(--grey)}
-        .tr-grid{stroke:var(--line);stroke-width:1}
-        .tr-zero{stroke:var(--grey);stroke-opacity:.5;stroke-width:1}
-        .tr-line{fill:none;stroke:var(--eq);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-        .tr-dot{fill:var(--eq)}
-        .tr-bar{fill:var(--eq)}
-        .tr-bar.neg{fill:var(--bad)}
-        .tr-flat{fill:var(--grey)}
-        .tr-infl{stroke:var(--grey);stroke-width:1.5;stroke-dasharray:5 4}
-        .tr-shade-up{fill:var(--good);fill-opacity:.22}
-        .tr-shade-dn{fill:var(--bad);fill-opacity:.22}
+        /* Trends */
+        .t-read{min-height:2.6em;margin-bottom:14px;font:400 12px/1.6 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
+        .t-read b{color:var(--ink);font-weight:500;font-size:13px}
+        .t-wrap svg{display:block;width:100%;height:auto}
+        .t-wrap svg+svg{margin-top:14px}
+        .t-grid{stroke:var(--line);stroke-width:1}
+        .t-ax{font:400 11px 'IBM Plex Mono',ui-monospace,monospace;fill:var(--grey)}
+        .t-ax.ink{fill:var(--ink)}
+        .t-title{font:500 11px 'IBM Plex Mono',ui-monospace,monospace;fill:var(--grey);letter-spacing:.06em;text-transform:uppercase}
+        .t-line{fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+        .t-dot{fill:var(--gold)}
+        .t-bar{fill:var(--gold);fill-opacity:.35}
+        .t-apy{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+        .t-apyd{fill:var(--ink)}
+        .t-infl{stroke:var(--grey);stroke-width:1.5;stroke-dasharray:5 4}
+        .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px;font:400 11px 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
+        .legend i{display:inline-block;width:12px;height:2px;margin-right:6px;vertical-align:middle;background:var(--gold)}
+        .legend i.bar{height:8px;opacity:.5}
+        .legend i.apy{background:var(--ink)}
+        .legend i.dash{height:0;background:none;border-top:1.5px dashed var(--grey)}
 
         /* Footer */
         .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font:400 12px/1 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
@@ -333,21 +325,17 @@
         </section>
 
         <!-- Trends (read-only, derived from state) -->
-        <section class="trends" id="trendsView" role="tabpanel" aria-labelledby="tabTrends" hidden>
-            <div class="tr-legend" id="trLegend">
-                <span><i class="sw"></i>Balance and APY</span>
-                <span><i class="sw sw-bar"></i>Net deposit</span>
-                <span><i class="sw sw-bar sw-out"></i>Net withdrawal</span>
-                <span><i class="sw sw-dash"></i>Inflation</span>
-                <span><i class="sw sw-good"></i>Above inflation</span>
-                <span><i class="sw sw-bad"></i>Below inflation</span>
+        <section id="trendsView" role="tabpanel" aria-labelledby="tabTrends" hidden>
+            <div class="card first">
+                <div class="legend" id="trLegend">
+                    <span><i></i>Balance</span>
+                    <span><i class="bar"></i>Net deposit</span>
+                    <span><i class="apy"></i>APY</span>
+                    <span><i class="dash"></i>Inflation</span>
+                </div>
+                <div class="t-read" id="trendsReadout"></div>
+                <div class="t-wrap" id="trendsChart"></div>
             </div>
-            <div class="tr-read" id="trendsReadout">
-                <div class="l1" id="trLine1"></div>
-                <div id="trLine2"></div>
-            </div>
-            <div class="tr-chart" id="trendsChart"></div>
-            <p class="tr-foot" id="trFoot">Plotted from the first to the last month with an entry. Inflation is today's single figure drawn across every month.</p>
         </section>
 
         <!-- Footer -->
@@ -952,16 +940,12 @@
         const VIEWS = ['inflation', 'balance', 'trends'];
         const TAB_IDS = { inflation: 'tabInflation', balance: 'tabBalance', trends: 'tabTrends' };
         let view = 'balance';
-        let trendsPreview = null;   // month under the pointer; shown in the crosshair and readout until it is committed or the pointer leaves
         let trendsDrawnWidth = 0;
-        let chartDown = false;
-        const TR_PAD_L = 46, TR_PAD_R = 12;
         const trendsChart = document.getElementById('trendsChart');
 
         function showView(name) {
             commitPendingEdit();
             view = name;
-            trendsPreview = null;
             VIEWS.forEach(key => {
                 document.getElementById(key + 'View').hidden = key !== name;
                 const tab = document.getElementById(TAB_IDS[key]);
@@ -1141,31 +1125,17 @@
             return (n < 0 ? '-' : '') + '₦' + Math.abs(Math.round(n)).toLocaleString('en-NG');
         }
 
-        function netText(flow) {
-            return (flow > 0 ? '+' : flow < 0 ? '-' : '') + naira(Math.abs(flow));
+        function monthNo(i) {
+            return String(i + 1).padStart(2, '0');
         }
 
-        function trendsReadout(i, series) {
-            const name = months[i].slice(0, 3);
-            if (i < series.first) return { l1: name, l2: 'before the first entry, nothing plotted' };
-            if (i > series.last) return { l1: name, l2: 'after the last entry, nothing plotted' };
-            const r = series.rows[i];
-            const l1 = `${name} · ${naira(r.balance)} · net ${netText(r.flow)}`;
-            if (r.apy === null) return { l1, l2: 'no interest entered' };
-            const over = r.apy > state.inflationRate;
-            const gap = Math.abs(r.apy - state.inflationRate).toFixed(2);
-            return { l1, l2: `${r.apy.toFixed(2)}% APY · ${gap} pts <span class="${over ? 'good' : 'bad'}">${over ? 'over' : 'under'}</span> inflation` };
-        }
-
-        // Chart geometry. Two stacked panels share one 12-slot month axis (left pad 46, right pad 12).
-        const TR_H = { balance: 160, apy: 170 };
-        const TR_TOP = 24;      // title row above each plot
-        const TR_BOTTOM = 8;    // padding under the plot
-        const TR_AXIS = 28;     // room for the month labels under the last panel
-
-        function trendsContext(width, series, shown) {
-            const slot = (width - TR_PAD_L - TR_PAD_R) / 12;
-            return { width, slot, series, first: series.first, last: series.last, shown, cx: (i) => TR_PAD_L + slot * (i + 0.5) };
+        // Readout for the last month with an entry: balance, net deposits, APY against inflation
+        function trendsReadout(series) {
+            const r = series.rows[series.last];
+            const head = `${monthNo(series.last)} · ${naira(r.balance)} · net ${signedNaira(r.flow, 0)}`;
+            if (r.apy === null) return { head, tail: 'No interest entered' };
+            const over = r.apy >= state.inflationRate;
+            return { head, tail: `${r.apy.toFixed(2)}% APY · ${Math.abs(r.apy - state.inflationRate).toFixed(2)} pts ${over ? 'over' : 'under'} inflation` };
         }
 
         const trim = (n) => String(+n.toFixed(2));
@@ -1185,87 +1155,61 @@
             return [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(s => f <= s + 1e-9) * pow;
         }
 
-        // Axis for a percentage scale: a nice step (1, 2, 2.5 or 5 times a power of ten) that gives 3 to 5 ticks
-        // whatever the range. top is the smallest acceptable maximum; the axis maximum is the first multiple of the
-        // step at or above it. The tightest maximum wins, and on a tie the larger step (fewer ticks).
-        function niceAxis(top) {
-            const pow = Math.pow(10, Math.floor(Math.log10(top / 5)));
-            let best = null;
-            for (let e = pow; e <= pow * 100; e *= 10) {
-                for (const m of [1, 2, 2.5, 5]) {
-                    const step = m * e;
-                    const intervals = Math.ceil(top / step - 1e-9);
-                    if (intervals < 2 || intervals > 4) continue;
-                    const max = intervals * step;
-                    if (!best || max < best.max - 1e-9 || (Math.abs(max - best.max) < 1e-9 && step > best.step)) best = { step, max };
-                }
-            }
-            return best || { step: top / 4, max: top };
+        // Two panels on one 12-slot month axis, labelled 01 to 12 under each. Months from the first to the last
+        // entry are plotted. Month labels up to the last entry are ink, later ones grey.
+        const TR_PAD_L = 40, TR_PAD_R = 6, TR_TOP = 24, TR_FOOT = 24;
+
+        function monthAxis(c, height) {
+            return months.map((m, i) =>
+                `<text class="t-ax${i <= c.last ? ' ink' : ''}" x="${c.cx(i).toFixed(1)}" y="${height - 6}" text-anchor="middle">${monthNo(i)}</text>`
+            ).join('');
         }
 
-        // One SVG per panel, each with its own label, so the crosshair lines up across all three
-        function trendsPanel(c, height, label, plotBottom, body) {
-            const x = c.cx(c.shown).toFixed(1);
-            return `<svg viewBox="0 0 ${c.width} ${height}" width="${c.width}" height="${height}" role="img" aria-label="${label}">
-                <line class="tr-cross" x1="${x}" x2="${x}" y1="${TR_TOP}" y2="${plotBottom}"/>
-                ${body}
-            </svg>`;
-        }
-
-        function gridAndTicks(c, ticks, y, format) {
-            return ticks.map(v => {
+        // Grid lines and their labels; a label within 12px of one already placed is dropped
+        function gridLines(c, wanted, y, format) {
+            return wanted.filter((v, k) => wanted.slice(0, k).every(u => Math.abs(y(v) - y(u)) >= 12)).map(v => {
                 const py = y(v).toFixed(1);
-                return `<line class="tr-grid" x1="${TR_PAD_L}" x2="${c.width - TR_PAD_R}" y1="${py}" y2="${py}"/>`
-                    + `<text class="tr-ax" x="${TR_PAD_L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${format(v)}</text>`;
+                return `<line class="t-grid" x1="${TR_PAD_L}" x2="${c.width - TR_PAD_R}" y1="${py}" y2="${py}"/>`
+                    + `<text class="t-ax" x="${TR_PAD_L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${format(v)}</text>`;
             }).join('');
         }
 
-        // Balance line over net deposit and withdrawal bars, on one naira axis.
+        // Balance line over net deposit bars, on one naira axis; a net withdrawal is a bar below zero.
         // A platform's starting deposit counts as a net deposit, so the bars are not the CSV Deposits/Withdrawals column.
         function balancePanel(c) {
-            const H = TR_H.balance, bottom = H - TR_BOTTOM;
+            const H = 200, bottom = H - TR_FOOT;
             const rows = c.series.rows.map((r, i) => ({ i, balance: r.balance, flow: r.flow })).slice(c.first, c.last + 1);
             const lo = Math.min(0, ...rows.map(r => r.flow));
             const hi = niceMax(Math.max(0, ...rows.map(r => r.balance), ...rows.map(r => r.flow)));
-            const y = (v) => TR_TOP + (hi - Math.min(Math.max(v, lo), hi)) / (hi - lo) * (bottom - TR_TOP);
-            // Bars first, from the zero line, faint so the balance line stays dominant
-            const w = Math.min(30, c.slot * 0.55);
-            const bars = rows.map(r => {
-                const mid = c.cx(r.i);
-                if (r.flow === 0) return `<circle class="tr-flat" cx="${mid.toFixed(1)}" cy="${y(0).toFixed(1)}" r="2.5"/>`;
+            const y = (v) => bottom - (v - lo) / (hi - lo) * (bottom - TR_TOP);
+            const w = Math.min(26, c.slot * 0.5);
+            const bars = rows.filter(r => r.flow !== 0).map(r => {
                 const y0 = y(0), y1 = y(r.flow);
-                return `<rect class="tr-bar${r.flow < 0 ? ' neg' : ''}" x="${(mid - w / 2).toFixed(1)}" y="${Math.min(y0, y1).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(2, Math.abs(y1 - y0)).toFixed(1)}" rx="2" opacity="${r.i === c.shown ? 0.7 : 0.4}"/>`;
+                return `<rect class="t-bar" x="${(c.cx(r.i) - w / 2).toFixed(1)}" y="${Math.min(y0, y1).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(2, Math.abs(y1 - y0)).toFixed(1)}"/>`;
             }).join('');
-            // Then the balance line and dots on top
-            const path = rows.map((r, k) => `${k ? 'L' : 'M'}${c.cx(r.i).toFixed(1)} ${y(r.balance).toFixed(1)}`).join(' ');
-            const dots = rows.map(r => `<circle class="tr-dot" cx="${c.cx(r.i).toFixed(1)}" cy="${y(r.balance).toFixed(1)}" r="${r.i === c.shown ? 5 : 3}"/>`).join('');
-            // Zero first, then the extremes; a label that would sit on top of one already placed is dropped
-            // (a tiny withdrawal next to a large balance would otherwise print -5k over 0)
-            const allZero = lo === 0 && !rows.some(r => r.balance > 0 || r.flow > 0);
-            const wanted = allZero ? [0] : [0, hi, lo < 0 ? lo : null, hi / 2].filter(v => v !== null);
-            const ticks = wanted.filter((v, k) => wanted.slice(0, k).every(u => Math.abs(y(v) - y(u)) >= 12));
+            const points = rows.map(r => `${c.cx(r.i).toFixed(1)},${y(r.balance).toFixed(1)}`).join(' ');
+            const dots = rows.map(r => `<circle class="t-dot" cx="${c.cx(r.i).toFixed(1)}" cy="${y(r.balance).toFixed(1)}" r="${r.i === c.last ? 5 : 3}"/>`).join('');
             const a = rows[0], b = rows[rows.length - 1];
-            const label = `Total balance by month, ${naira(a.balance)} in ${months[a.i]} to ${naira(b.balance)} in ${months[b.i]}, with net deposits and withdrawals as bars, ${netText(a.flow)} in ${months[a.i]} to ${netText(b.flow)} in ${months[b.i]}.`;
-            return trendsPanel(c, H, label, bottom, `
-                <text class="tr-title" x="${TR_PAD_L}" y="13">Balance and net deposits, ₦</text>
-                ${gridAndTicks(c, ticks, y, axisNumber)}
-                <line class="tr-zero" x1="${TR_PAD_L}" x2="${c.width - TR_PAD_R}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}"/>
+            const label = `Balance by month, ${naira(a.balance)} in ${months[a.i]} to ${naira(b.balance)} in ${months[b.i]}, with net deposits as bars.`;
+            return `<svg viewBox="0 0 ${c.width} ${H}" width="${c.width}" height="${H}" role="img" aria-label="${label}">
+                <text class="t-title" x="${TR_PAD_L}" y="12">Balance and net deposits, ₦</text>
+                ${gridLines(c, [0, hi, lo < 0 ? lo : null, hi / 2].filter(v => v !== null), y, axisNumber)}
                 ${bars}
-                <path class="tr-line" d="${path}"/>
-                ${dots}`);
+                <polyline class="t-line" points="${points}"/>
+                ${dots}
+                ${monthAxis(c, H)}
+            </svg>`;
         }
 
-        // Weighted APY against today's inflation. A gap (no interest entered) breaks the line; a lone point is only a dot.
-        // Shading sits between the APY line and the inflation line: good above it, bad below it.
+        // Weighted APY against today's inflation (dashed). A month with no interest entered is a gap:
+        // the line breaks there, never drops to 0, and a lone month is only a dot.
         function apyPanel(c) {
-            const H = TR_H.apy, bottom = H - TR_AXIS;
+            const H = 150, bottom = H - TR_FOOT;
             const rate = state.inflationRate;
             const rows = c.series.rows.slice(0, c.last + 1);
             const known = rows.filter(r => r.apy !== null).map(r => r.apy);
-            const axis = niceAxis(Math.max(20, Math.floor(Math.max(0, rate, ...known) / 5) * 5 + 5));
-            const yMax = axis.max;
-            const y = (v) => TR_TOP + (1 - Math.min(Math.max(v, 0), yMax) / yMax) * (bottom - TR_TOP);
-            const yb = y(rate);
+            const hi = niceMax(Math.max(rate, ...known) * 1.1);
+            const y = (v) => bottom - Math.min(Math.max(v, 0), hi) / hi * (bottom - TR_TOP);
             const runs = [];
             let run = [];
             rows.forEach((r, i) => {
@@ -1273,107 +1217,40 @@
                 else run.push({ i, v: r.apy });
             });
             if (run.length) runs.push(run);
-            const pt = (p) => `${c.cx(p.i).toFixed(1)} ${y(p.v).toFixed(1)}`;
-            const line = (r) => r.map((p, k) => (k ? 'L' : 'M') + pt(p)).join(' ');
-            const joined = runs.filter(r => r.length > 1);
-            const shades = joined.map(r => {
-                const d = `${line(r)} L${c.cx(r[r.length - 1].i).toFixed(1)} ${yb.toFixed(1)} L${c.cx(r[0].i).toFixed(1)} ${yb.toFixed(1)} Z`;
-                return `<path class="tr-shade-up" d="${d}" clip-path="url(#trClipUp)"/><path class="tr-shade-dn" d="${d}" clip-path="url(#trClipDn)"/>`;
-            }).join('');
-            const lines = joined.map(r => `<path class="tr-line" d="${line(r)}"/>`).join('');
-            const dots = runs.flat().map(p => `<circle class="tr-dot" cx="${c.cx(p.i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${p.i === c.shown ? 5 : 3}"/>`).join('');
-            // Zero, then the top, then the steps between; a label within 12px of one already placed is dropped
-            const wanted = [0, yMax];
-            for (let k = 1; k * axis.step < yMax - 1e-9; k++) wanted.push(k * axis.step);
-            const ticks = wanted.filter((v, k) => wanted.slice(0, k).every(u => Math.abs(y(v) - y(u)) >= 12));
-            const nearTop = yb < TR_TOP + 14;
-            const inflation = `<line class="tr-infl" x1="${TR_PAD_L}" x2="${c.width - TR_PAD_R}" y1="${yb.toFixed(1)}" y2="${yb.toFixed(1)}"/>`
-                + `<text class="tr-ax halo" x="${c.width - TR_PAD_R}" y="${(nearTop ? yb + 14 : yb - 6).toFixed(1)}" text-anchor="end">Inflation ${trim(rate)}% (current)</text>`;
-            const xLabels = months.map((m, i) =>
-                `<text class="tr-ax${i < c.first || i > c.last ? ' faint' : ''}" x="${c.cx(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${c.slot >= 34 ? m.slice(0, 3) : String(i + 1).padStart(2, '0')}</text>`
-            ).join('');
+            const pt = (p) => `${c.cx(p.i).toFixed(1)},${y(p.v).toFixed(1)}`;
+            const lines = runs.filter(r => r.length > 1).map(r => `<polyline class="t-apy" points="${r.map(pt).join(' ')}"/>`).join('');
+            const dots = runs.flat().map(p => `<circle class="t-apyd" cx="${c.cx(p.i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${p.i === c.last ? 5 : 3}"/>`).join('');
+            const yr = y(rate).toFixed(1);
             const label = `Weighted APY by month against ${trim(rate)}% inflation. ${known.length} of ${c.last - c.first + 1} plotted months have interest entered.`;
-            return trendsPanel(c, H, label, bottom, `
-                <defs>
-                    <clipPath id="trClipUp"><rect x="0" y="0" width="${c.width}" height="${yb.toFixed(1)}"/></clipPath>
-                    <clipPath id="trClipDn"><rect x="0" y="${yb.toFixed(1)}" width="${c.width}" height="${(H - yb).toFixed(1)}"/></clipPath>
-                </defs>
-                <text class="tr-title" x="${TR_PAD_L}" y="13">Weighted APY vs inflation, %</text>
-                ${gridAndTicks(c, ticks, y, (v) => axisNumber(v) + '%')}
-                ${shades}
-                ${inflation}
+            return `<svg viewBox="0 0 ${c.width} ${H}" width="${c.width}" height="${H}" role="img" aria-label="${label}">
+                <text class="t-title" x="${TR_PAD_L}" y="12">Weighted APY vs inflation, %</text>
+                ${gridLines(c, [0, hi, hi / 2], y, (v) => axisNumber(v) + '%')}
+                <line class="t-infl" x1="${TR_PAD_L}" x2="${c.width - TR_PAD_R}" y1="${yr}" y2="${yr}"/>
                 ${lines}
                 ${dots}
-                ${xLabels}`);
+                ${monthAxis(c, H)}
+            </svg>`;
         }
 
         function drawTrends() {
             if (view !== 'trends') return;
-            const line1 = document.getElementById('trLine1');
-            const line2 = document.getElementById('trLine2');
-            document.getElementById('trLegend').hidden = !state.platforms.length;
-            document.getElementById('trFoot').hidden = !state.platforms.length;
-            if (!state.platforms.length) {
-                line1.textContent = '';
-                line2.textContent = '';
+            const readout = document.getElementById('trendsReadout');
+            const series = state.platforms.length ? trendSeries() : null;
+            document.getElementById('trLegend').hidden = !series;
+            trendsDrawnWidth = trendsChart.clientWidth;
+            if (!series || series.last < 0) {
+                readout.innerHTML = '';
                 trendsChart.innerHTML = '<div class="empty"><p>Add a platform to see trends.</p></div>';
                 return;
             }
-            const series = trendSeries();
-            const shown = trendsPreview === null ? state.currentMonth : trendsPreview;
-            const read = trendsReadout(shown, series);
-            line1.textContent = read.l1;
-            line2.innerHTML = read.l2;
-            const width = trendsChart.clientWidth;
-            trendsDrawnWidth = width;
+            const read = trendsReadout(series);
+            readout.innerHTML = `<b>${read.head}</b><br>${read.tail}`;
+            const width = trendsDrawnWidth;
             if (!width) return;
-            const c = trendsContext(width, series, shown);
+            const slot = (width - TR_PAD_L - TR_PAD_R) / 12;
+            const c = { width, slot, series, first: series.first, last: series.last, cx: (i) => TR_PAD_L + slot * (i + 0.5) };
             trendsChart.innerHTML = balancePanel(c) + apyPanel(c);
         }
-
-        // Hover and touch drag only preview (crosshair and readout, from local state).
-        // A click, or releasing a touch, commits once through setMonth.
-        function chartSlot(e) {
-            const r = trendsChart.getBoundingClientRect();
-            const slot = (r.width - TR_PAD_L - TR_PAD_R) / 12;
-            return Math.min(11, Math.max(0, Math.floor((e.clientX - r.left - TR_PAD_L) / slot)));
-        }
-
-        function previewMonth(i) {
-            if (!state.platforms.length || i === trendsPreview) return;
-            trendsPreview = i;
-            drawTrends();
-        }
-
-        function clearPreview() {
-            if (trendsPreview === null) return;
-            trendsPreview = null;
-            drawTrends();
-        }
-
-        trendsChart.addEventListener('pointerdown', (e) => {
-            if (e.button > 0 || !state.platforms.length) return;
-            chartDown = true;
-            trendsChart.setPointerCapture(e.pointerId);
-            previewMonth(chartSlot(e));
-        });
-        trendsChart.addEventListener('pointermove', (e) => {
-            if (chartDown || e.pointerType === 'mouse') previewMonth(chartSlot(e));
-        });
-        trendsChart.addEventListener('pointerup', (e) => {
-            if (!chartDown) return;
-            chartDown = false;
-            const i = chartSlot(e);
-            trendsPreview = null;
-            setMonth(i);
-        });
-        trendsChart.addEventListener('pointercancel', () => {
-            chartDown = false;
-            clearPreview();
-        });
-        trendsChart.addEventListener('pointerleave', () => {
-            if (!chartDown) clearPreview();
-        });
 
         // Redraw when the container width changes: tab shown (width is 0 while hidden), window resize, rotation
         function redrawIfResized() {
