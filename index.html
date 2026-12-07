@@ -673,14 +673,19 @@
         }
 
         // A platform that has held money and closed the previous month at ₦0 was emptied, so from the month after it
-        // is not listed. Display only: nothing saved changes, and it shows again by itself if an earlier edit leaves
-        // money in it. A platform opened at ₦0 that has never held money stays listed.
+        // is not listed, as long as that month has no entries of its own (and so is at ₦0 too: the hero total always
+        // equals the listed boxes). Display only: nothing saved changes, and it shows again by itself if an earlier
+        // edit leaves money in it. Held money means an opening balance, or opening plus deposits, above 0 in an
+        // earlier month. A platform opened at ₦0 that has never held money stays listed.
         function isClosedIn(platform, month) {
             if (month <= platform.startMonth) return false;
+            const own = platform.data[month];
+            if (own.additional !== 0 || own.interest !== 0) return false;
             if (Math.abs(calculateMonthBalance(platform, month - 1)) > 0.005) return false;
+            if (Math.abs(calculateMonthBalance(platform, month)) > 0.005) return false;
             for (let j = platform.startMonth; j < month; j++) {
                 const d = platform.data[j];
-                if (d.initial + d.additional > 0) return true;
+                if (d.initial > 0 || d.initial + d.additional > 0) return true;
             }
             return false;
         }
