@@ -1,12 +1,21 @@
 # Changelog
 
 ## Unreleased
-Colour and theme
-- Dark theme only. The light theme and the footer toggle are removed
-- Page background, text, grey labels and borders now use RateTrackr's cool neutrals instead of warm browns
+New
+- Redesign: a header with the padlock logo, an Inflation | Balance | Trends section nav (Balance opens first), and Export and Add platform icon buttons. Dark only, warm near-black with gold accents
+- Balance view: a balance card with this month's interest and the month picker, and each platform as a packed box with its balance and this month's rate. Tap a box to edit it. The +/- button adds a quick deposit or withdrawal to the month's entry
+- Inflation view: what inflation erodes and what your interest earns, per hour up to per year, counters that run while the page is open, expandable details showing the working, and the return needed to keep up with inflation
+- Trends view: a simpler chart of balance with net deposits, and weighted APY against inflation, with the readout on the last month with an entry
+Changes
+- The light theme and the footer toggle are removed
+- Default inflation rate is 14.06% (NBS, October 2026). A rate you already saved is kept
+- Balance and Inflation are 760px wide on desktop. Trends keeps 1120px
+- Months up to the last one with an entry read brighter in the month picker and the chart axis. No faded labels
 - Input placeholder text is more readable
-- Rose gold banner, accents and status colours are unchanged
-Unchanged: data model and CSV layout. A saved light-theme preference from an earlier visit is ignored
+- Trends no longer has hover scrubbing, the crosshair or the above and below inflation shading
+Fixes
+- A withdrawal can no longer take a month's balance below zero. It is reduced to what is available, with a short message
+Unchanged: data model, storage key and CSV layout. A saved light-theme preference from an earlier visit is ignored
 
 ## v1.2.0 - 2026-10-06
 New
