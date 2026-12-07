@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+Colour and theme
+- Dark theme only. The light theme and the footer toggle are removed
+- Page background, text, grey labels and borders now use RateTrackr's cool neutrals instead of warm browns
+- Input placeholder text is more readable
+- Rose gold banner, accents and status colours are unchanged
+Unchanged: data model and CSV layout. A saved light-theme preference from an earlier visit is ignored
+
 ## v1.2.0 - 2026-10-06
 New
 - Trends view: a Ledger | Trends tab row under the banner. Trends shows balance with net deposits and withdrawals in one chart, and weighted APY against the current inflation rate in another, plotted from the first to the last month with an entry
