@@ -10,7 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
-        :root{--bg:#111114;--line:#26262c;--ink:#f2f2ee;--grey:#7f7f88;--good:#5fd38d;--bad:#f2766b;--btn:#e8b4a0;--btnt:#2a1410;--focus:#e8b4a0;--eq:#e8b4a0;color-scheme:dark}
+        :root{--bg:#0e0c09;--surf:#16140f;--line:#26221a;--bub:rgba(184,146,79,.28);--ink:#efe7d9;--grey:#8d8373;--gold:#b8924f;--gold-soft:rgba(184,146,79,.15);--good:#84ab88;--bad:#c98873;--in-bg:rgba(255,246,230,.04);color-scheme:dark}
+        :root{--btn:var(--gold);--btnt:#0e0c09;--focus:var(--gold);--eq:var(--gold)}
         :root{--ul:color-mix(in srgb,var(--grey) 75%,var(--bg))}
 
         .sw1{background:radial-gradient(90% 120% at 90% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 45%),radial-gradient(60% 90% at 10% 100%,rgba(200,129,74,.55),rgba(200,129,74,0) 60%),conic-gradient(from 200deg at 40% 60%,#f3f0ee,#f2c6c0,#e8b4a0,#f6e3c8,#e0a08a,#f3f0ee,#f2c6c0)}
@@ -30,15 +31,31 @@
         .hero :focus-visible{outline-color:#2a1410}
         .ico{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-        .wrap{max-width:1152px;margin:0 auto;padding:16px 16px 32px}
+        /* Balance and Inflation are 760px wide (720 content) as in the mock; Trends uses the full 1120px */
+        .wrap{max-width:1160px;margin:0 auto;padding:0 20px 48px}
+        .top,.narrow,.foot{max-width:720px;margin-left:auto;margin-right:auto}
 
-        /* Header */
-        .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+        /* Header: logo, section nav, export and add */
+        .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:20px 0 12px}
         .brand{display:flex;align-items:center;gap:8px;font-size:18px;letter-spacing:-.03em;line-height:1}
-        .brand svg{width:26px;height:26px;flex:none}
+        .brand svg{width:26px;height:26px;flex:none;color:var(--gold)}
         .brand b{font-weight:700}
         .brand span{font-weight:400;color:var(--grey)}
-        .acts{display:flex;gap:8px}
+        .acts{display:flex;gap:8px;justify-content:flex-end}
+        .ib{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink)}
+        .ib.gold{color:var(--gold);border-color:transparent;background:var(--gold-soft)}
+        .ib .ico{width:16px;height:16px}
+        .nav{display:flex;gap:2px;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:4px}
+        .nav button{background:none;border:0;color:var(--grey);font:500 13px 'IBM Plex Mono',ui-monospace,monospace;padding:7px 16px;border-radius:999px}
+        .nav button:hover{color:var(--ink)}
+        .nav button[aria-selected="true"]{background:var(--gold-soft);color:var(--gold)}
+        @media (max-width:640px){
+            .top{grid-template-columns:1fr auto;grid-template-areas:"brand acts" "nav nav";padding-top:16px}
+            .brand{grid-area:brand}
+            .acts{grid-area:acts}
+            .nav{grid-area:nav}
+            .nav button{flex:1;padding:8px 0}
+        }
         .btn{height:34px;padding:0 12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace;background:transparent;color:var(--ink);border:1px solid var(--line);white-space:nowrap}
         .btn.fill{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
         @media (max-width:419px){
@@ -180,85 +197,83 @@
 
     <div class="wrap">
 
-        <!-- Header -->
+        <!-- Header: logo, section nav, export and add -->
         <header class="top">
             <div class="brand">
                 <svg viewBox="0 0 72 72" role="img" aria-label="VaultTrack logo">
                     <defs>
-                        <linearGradient id="vtg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3c8"/><stop offset=".45" stop-color="#e8b4a0"/><stop offset=".75" stop-color="#f2c6c0"/><stop offset="1" stop-color="#c8814a"/></linearGradient>
                         <mask id="vtk" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72"><rect width="72" height="72" fill="#fff"/><path d="M25 33V25a11 11 0 0 1 22 0V33" fill="none" stroke="#000" stroke-width="5.5"/><rect x="15" y="33" width="42" height="29" fill="#000"/><rect x="22" y="39" width="9" height="9" fill="#fff"/><rect x="40.5" y="51" width="7" height="7" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M22 58L50 38" stroke="#fff" stroke-width="3"/></mask>
                     </defs>
-                    <path class="mark" d="M10.7 2H70V70H2V25Z" fill="url(#vtg)" mask="url(#vtk)"/>
+                    <path d="M10.7 2H70V70H2V25Z" fill="currentColor" mask="url(#vtk)"/>
                 </svg>
                 <div><b>Vault</b><span>Track</span></div>
             </div>
+            <nav class="nav" id="viewTabs" role="tablist" aria-label="Sections">
+                <button type="button" id="tabInflation" role="tab" aria-selected="false" aria-controls="inflationView" tabindex="-1" onclick="showView('inflation')">Inflation</button>
+                <button type="button" id="tabBalance" role="tab" aria-selected="true" aria-controls="balanceView" onclick="showView('balance')">Balance</button>
+                <button type="button" id="tabTrends" role="tab" aria-selected="false" aria-controls="trendsView" tabindex="-1" onclick="showView('trends')">Trends</button>
+            </nav>
             <div class="acts">
-                <button type="button" class="btn icon-only-sm" onclick="commitPendingEdit(); exportToCSV()" aria-label="Export CSV">
-                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
-                    <span class="lbl">Export</span>
+                <button type="button" class="ib" onclick="commitPendingEdit(); exportToCSV()" title="Export" aria-label="Export CSV">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
                 </button>
-                <button type="button" class="btn fill" onclick="openAddModal()" aria-label="Add platform">
+                <button type="button" class="ib gold" onclick="openAddModal()" title="Add platform" aria-label="Add platform">
                     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                    <span>Add platform</span>
                 </button>
             </div>
         </header>
 
-        <!-- Banner: balance, yield and month selector -->
-        <section class="hero sw1" aria-label="Balance summary">
-            <div class="hero-top">
-                <div>
-                    <div class="lab">Balance</div>
-                    <div class="amt" id="totalBalance">₦0<span class="dec">.00</span></div>
+        <!-- Inflation view -->
+        <section class="narrow" id="inflationView" role="tabpanel" aria-labelledby="tabInflation" hidden>
+            <div class="infl">
+                <div class="infl-row">
+                    <div>APY <b id="apyValue">0.00%</b></div>
+                    <div class="gap neutral" id="gapLine">
+                        <span id="gapLead">No interest entered yet ·</span>
+                        <span><input type="number" step="0.01" id="inflationInput" class="inl" placeholder="15.06" aria-labelledby="inflationLabel">%</span>
+                        <span>inflation</span>
+                    </div>
                 </div>
-                <div class="pill" id="yieldPill" title="Interest earned this month">₦0.00 yield</div>
-            </div>
-            <div class="months" id="monthTabs" role="group" aria-label="Month">
-                <!-- Generated by JS -->
+                <div class="track" aria-hidden="true">
+                    <div class="tfill" id="apyFill" style="width:0%"></div>
+                    <div class="tick" id="inflationTick" style="left:0%"></div>
+                </div>
+                <p class="cap" id="inflationLabel">Annual inflation (YoY). NBS headline figure, update monthly.</p>
             </div>
         </section>
 
-        <!-- Inflation line -->
-        <section class="infl" aria-label="Inflation comparison">
-            <div class="infl-row">
-                <div>APY <b id="apyValue">0.00%</b></div>
-                <div class="gap neutral" id="gapLine">
-                    <span id="gapLead">No interest entered yet ·</span>
-                    <span><input type="number" step="0.01" id="inflationInput" class="inl" placeholder="15.06" aria-labelledby="inflationLabel">%</span>
-                    <span>inflation</span>
+        <!-- Balance view: balance, month selector and platforms -->
+        <section class="narrow" id="balanceView" role="tabpanel" aria-labelledby="tabBalance">
+            <div class="hero sw1">
+                <div class="hero-top">
+                    <div>
+                        <div class="lab">Balance</div>
+                        <div class="amt" id="totalBalance">₦0<span class="dec">.00</span></div>
+                    </div>
+                    <div class="pill" id="yieldPill" title="Interest earned this month">₦0.00 yield</div>
+                </div>
+                <div class="months" id="monthTabs" role="group" aria-label="Month">
+                    <!-- Generated by JS -->
                 </div>
             </div>
-            <div class="track" aria-hidden="true">
-                <div class="tfill" id="apyFill" style="width:0%"></div>
-                <div class="tick" id="inflationTick" style="left:0%"></div>
-            </div>
-            <p class="cap" id="inflationLabel">Annual inflation (YoY). NBS headline figure, update monthly.</p>
-        </section>
-
-        <!-- View tabs -->
-        <div class="tabs" id="viewTabs" role="tablist" aria-label="View">
-            <button type="button" class="tab" id="tabLedger" role="tab" aria-selected="true" aria-controls="ledgerView" onclick="showView('ledger')">Ledger</button>
-            <button type="button" class="tab" id="tabTrends" role="tab" aria-selected="false" aria-controls="trendsView" tabindex="-1" onclick="showView('trends')">Trends</button>
-        </div>
-
-        <!-- Ledger -->
-        <section class="ledger" id="ledgerView" role="tabpanel" aria-labelledby="tabLedger">
-            <div class="lh" id="ledgerHead" aria-hidden="true">
-                <span>Platform</span>
-                <span>Deposit or withdraw</span>
-                <span>Interest</span>
-                <span>Balance</span>
-            </div>
-            <div id="platformsList">
-                <!-- Platform rows generated by JS -->
-            </div>
-            <div id="emptyState" class="empty" hidden>
-                <p class="tag" id="emptyTag">Track your savings across Nigerian platforms against inflation</p>
-                <p id="emptyText">No platforms yet.</p>
-                <button type="button" class="btn fill" onclick="openAddModal()">
-                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                    <span>Add platform</span>
-                </button>
+            <div class="ledger">
+                <div class="lh" id="ledgerHead" aria-hidden="true">
+                    <span>Platform</span>
+                    <span>Deposit or withdraw</span>
+                    <span>Interest</span>
+                    <span>Balance</span>
+                </div>
+                <div id="platformsList">
+                    <!-- Platform rows generated by JS -->
+                </div>
+                <div id="emptyState" class="empty" hidden>
+                    <p class="tag" id="emptyTag">Track your savings across Nigerian platforms against inflation</p>
+                    <p id="emptyText">No platforms yet.</p>
+                    <button type="button" class="btn fill" onclick="openAddModal()">
+                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                        <span>Add platform</span>
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -764,8 +779,11 @@
             renderDashboard();
         }
 
-        // Trends view. Read-only: everything is derived from state. It always opens on Ledger.
-        let view = 'ledger';
+        // Section nav: Inflation, Balance and Trends. The page always opens on Balance.
+        // Trends is read-only: everything is derived from state.
+        const VIEWS = ['inflation', 'balance', 'trends'];
+        const TAB_IDS = { inflation: 'tabInflation', balance: 'tabBalance', trends: 'tabTrends' };
+        let view = 'balance';
         let trendsPreview = null;   // month under the pointer; shown in the crosshair and readout until it is committed or the pointer leaves
         let trendsDrawnWidth = 0;
         let chartDown = false;
@@ -776,10 +794,9 @@
             commitPendingEdit();
             view = name;
             trendsPreview = null;
-            document.getElementById('ledgerView').hidden = name === 'trends';
-            document.getElementById('trendsView').hidden = name !== 'trends';
-            [['ledger', 'tabLedger'], ['trends', 'tabTrends']].forEach(([key, id]) => {
-                const tab = document.getElementById(id);
+            VIEWS.forEach(key => {
+                document.getElementById(key + 'View').hidden = key !== name;
+                const tab = document.getElementById(TAB_IDS[key]);
                 tab.setAttribute('aria-selected', key === name);
                 tab.tabIndex = key === name ? 0 : -1;
             });
@@ -787,16 +804,15 @@
         }
 
         document.getElementById('viewTabs').addEventListener('keydown', (e) => {
-            const order = ['ledger', 'trends'];
             let next = null;
-            if (e.key === 'ArrowRight') next = order[(order.indexOf(view) + 1) % order.length];
-            else if (e.key === 'ArrowLeft') next = order[(order.indexOf(view) + order.length - 1) % order.length];
-            else if (e.key === 'Home') next = order[0];
-            else if (e.key === 'End') next = order[order.length - 1];
+            if (e.key === 'ArrowRight') next = VIEWS[(VIEWS.indexOf(view) + 1) % VIEWS.length];
+            else if (e.key === 'ArrowLeft') next = VIEWS[(VIEWS.indexOf(view) + VIEWS.length - 1) % VIEWS.length];
+            else if (e.key === 'Home') next = VIEWS[0];
+            else if (e.key === 'End') next = VIEWS[VIEWS.length - 1];
             if (!next) return;
             e.preventDefault();
             showView(next);
-            document.getElementById(next === 'ledger' ? 'tabLedger' : 'tabTrends').focus();
+            document.getElementById(TAB_IDS[next]).focus();
         });
 
         // Per-month balance, net flow, interest and weighted APY, in one pass over state.
