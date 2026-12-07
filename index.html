@@ -63,18 +63,21 @@
             .btn.icon-only-sm{padding:0 10px}
         }
 
-        /* Banner */
-        .hero{position:relative;overflow:hidden;border-radius:16px;padding:12px 16px 10px;color:#2a1410}
-        .hero>*{position:relative;z-index:1}
-        .hero-top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
-        .lab{font:500 11px/1 'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:rgba(42,20,16,.7);margin-bottom:6px}
-        .amt{font-weight:700;font-size:clamp(28px,6vw,36px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-        .amt .dec{opacity:.6}
-        .pill{background:rgba(42,20,16,.9);color:#f6e3c8;border-radius:999px;padding:5px 10px;font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace;white-space:nowrap}
-        .months{display:flex;margin:10px -6px 0}
-        .mo{flex:1 1 0;min-width:0;height:28px;border:0;border-radius:8px;background:transparent;color:#2a1410;font:500 11px/1 'IBM Plex Mono',ui-monospace,monospace;padding:0}
-        .mo:hover{background:rgba(42,20,16,.12)}
-        .mo.on{background:rgba(42,20,16,.9);color:#f6e3c8}
+        /* Cards */
+        .card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+        .card.first{margin-top:8px}
+        .lab{display:block;font:500 11px/1.3 'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--grey)}
+        .amt{font-weight:700;font-size:clamp(34px,8vw,52px);line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:10px 0 6px}
+        .dec{color:var(--grey);font-weight:500}
+        .sub{font:400 12px/1.5 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
+        #interestLine{min-height:1.5em}
+
+        /* Month chips: ink up to the last month with an entry, grey after it, gold when selected */
+        .months{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:20px}
+        .mo{min-width:0;border:0;border-radius:10px;background:none;color:var(--grey);font:500 12px 'IBM Plex Mono',ui-monospace,monospace;padding:8px 0}
+        .mo.ink{color:var(--ink)}
+        .mo:hover{color:var(--ink)}
+        .mo.on{color:var(--gold);background:var(--gold-soft)}
 
         /* Inflation line */
         .infl{padding:14px 2px 0}
@@ -91,38 +94,47 @@
         .tick{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:1px;background:var(--ink)}
         .cap{margin:8px 0 0;font:400 11px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
 
-        /* Ledger */
-        .ledger{margin-top:20px}
-        .lh,.row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center}
-        .lh{padding-bottom:8px;border-bottom:1px solid var(--line);font:500 11px/1.3 'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
-        .lh span:last-child{text-align:right}
-        .row{padding:14px 0;border-bottom:1px solid var(--line)}
-        .row.tot{border-bottom:0}
-        .who{display:flex;align-items:center;gap:12px;min-width:0}
-        .chip{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#2a1410;font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace}
-        .id{min-width:0}
-        .nm{font-weight:500;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
-        .sub{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-top:2px;font:400 11px/1.6 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
+        /* Platform boxes: packed shows the balance; tap to edit, +/− for a quick entry */
+        .boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+        .box{position:relative;border:1px solid var(--bub);border-radius:20px;background:linear-gradient(160deg,rgba(184,146,79,.07),rgba(184,146,79,.015) 60%),var(--surf);box-shadow:inset 0 0 0 1px rgba(255,246,230,.025),0 0 22px -12px rgba(184,146,79,.45);overflow:hidden}
+        .box.edit{border-color:var(--gold)}
+        .pack{display:block;width:100%;text-align:left;background:none;border:0;padding:16px 64px 16px 18px;border-radius:20px}
+        .pack:hover{background:rgba(255,246,230,.025)}
+        .nm{display:block;font-weight:500;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+        .ty{display:block;margin-top:2px;font:400 11px 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
+        .bamt{display:block;margin-top:14px;font:700 22px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+        .pill{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold);font:500 12px 'IBM Plex Mono',ui-monospace,monospace}
+        .pm{position:absolute;top:12px;right:12px;min-width:40px;height:30px;padding:0 9px;border-radius:999px;border:1px solid var(--bub);background:transparent;color:var(--gold);font:500 12px 'IBM Plex Mono',ui-monospace,monospace;white-space:nowrap;display:grid;place-items:center}
+        .pm:hover{background:var(--gold-soft)}
+        .quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}
+        .quick .money{flex:1 1 100%}
+        .quick .qb{flex:1}
+        .qb{padding:8px 12px;border-radius:12px;border:1px solid var(--bub);background:transparent;font:500 12px 'IBM Plex Mono',ui-monospace,monospace}
+        .qb.dep{color:var(--good)}
+        .qb.wd{color:var(--bad)}
+        .qb:hover{background:var(--gold-soft)}
+        .ed{padding:16px 18px 18px}
+        .ed .nm{margin-bottom:12px}
+        .bf{display:block;margin-top:10px}
+        .bf .lab{margin-bottom:5px}
+        .edfoot{display:flex;align-items:center;gap:8px;margin-top:12px}
+        .hint{margin:0;font:400 11px 'IBM Plex Mono',ui-monospace,monospace;color:var(--grey)}
         .del{margin-left:auto;flex:none;width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--grey)}
         .del:hover{color:var(--bad)}
         .del .ico{width:16px;height:16px}
-        .mlab{display:none;margin-bottom:2px;font:500 10px/1.3 'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
+
+        /* Fields: filled inputs in the boxes, underlined inputs in the add-platform modal */
         .money{position:relative;display:block}
         .money .cur{position:absolute;left:0;bottom:6px;color:var(--grey);font:400 13px/1 'IBM Plex Mono',ui-monospace,monospace;pointer-events:none}
+        .box .money .cur{left:10px;top:50%;bottom:auto;transform:translateY(-50%)}
+        .in{width:100%;background:var(--in-bg);border:0;border-radius:10px;padding:9px 10px 9px 26px;font:400 13px/1.2 'IBM Plex Mono',ui-monospace,monospace;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+        .in::-webkit-inner-spin-button,.in::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+        .in::placeholder{color:var(--grey);opacity:1}
         .ul{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ul);border-radius:0;padding:6px 0 6px 16px;font:400 13px/1.2 'IBM Plex Mono',ui-monospace,monospace;color:var(--ink)}
         input[type="number"].ul{-moz-appearance:textfield;appearance:textfield}
         .ul::-webkit-inner-spin-button,.ul::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
         .ul::placeholder{color:var(--grey);opacity:1}
         select.ul option{background:var(--bg);color:var(--ink)}
-        .money.sm{display:inline-block;width:9.5em}
-        .money.sm .cur{font-size:11px;bottom:3px}
-        .money.sm .ul{font-size:11px;padding:2px 0 2px 12px}
-        .bal{text-align:right}
-        .bal .b{display:block;font:500 14px/1.3 'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
-        .bal .a{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font:400 11px/1.3 'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
-        .arrow{width:9px;height:9px;fill:currentColor}
-        .tot .nm{font:500 11px/1 'IBM Plex Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--grey)}
-        .tot .tv{font:500 13px/1.3 'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
         .empty{padding:48px 0;text-align:center;color:var(--grey)}
         .empty p{margin:0 0 16px}
         .empty .tag{margin-bottom:4px;color:var(--ink);font-weight:500}
@@ -176,15 +188,7 @@
         .fld .money .ul{padding-left:16px}
         .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
 
-        /* Under 560px: rows become two columns, name and balance span both */
-        @media (max-width:559px){
-            .lh{display:none}
-            .row{grid-template-columns:1fr 1fr;gap:12px 16px}
-            .row .who,.row .bal{grid-column:1/-1}
-            .mlab{display:block}
-            .bal{display:flex;align-items:center;justify-content:space-between;text-align:left}
-            .bal .figs{text-align:right}
-        }
+        @media (max-width:560px){.boxes{grid-template-columns:1fr}}
 
         @media (prefers-reduced-motion:no-preference){
             .btn,.mo,.del{transition:background-color .15s,color .15s}
@@ -244,36 +248,24 @@
 
         <!-- Balance view: balance, month selector and platforms -->
         <section class="narrow" id="balanceView" role="tabpanel" aria-labelledby="tabBalance">
-            <div class="hero sw1">
-                <div class="hero-top">
-                    <div>
-                        <div class="lab">Balance</div>
-                        <div class="amt" id="totalBalance">₦0<span class="dec">.00</span></div>
-                    </div>
-                    <div class="pill" id="yieldPill" title="Interest earned this month">₦0.00 yield</div>
-                </div>
+            <section class="card first" aria-label="Balance summary">
+                <span class="lab">Balance</span>
+                <div class="amt" id="totalBalance">₦0<span class="dec">.00</span></div>
+                <div class="sub" id="interestLine"></div>
                 <div class="months" id="monthTabs" role="group" aria-label="Month">
                     <!-- Generated by JS -->
                 </div>
+            </section>
+            <div class="boxes" id="platformsList">
+                <!-- Platform boxes generated by JS -->
             </div>
-            <div class="ledger">
-                <div class="lh" id="ledgerHead" aria-hidden="true">
-                    <span>Platform</span>
-                    <span>Deposit or withdraw</span>
-                    <span>Interest</span>
-                    <span>Balance</span>
-                </div>
-                <div id="platformsList">
-                    <!-- Platform rows generated by JS -->
-                </div>
-                <div id="emptyState" class="empty" hidden>
-                    <p class="tag" id="emptyTag">Track your savings across Nigerian platforms against inflation</p>
-                    <p id="emptyText">No platforms yet.</p>
-                    <button type="button" class="btn fill" onclick="openAddModal()">
-                        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                        <span>Add platform</span>
-                    </button>
-                </div>
+            <div id="emptyState" class="empty" hidden>
+                <p class="tag" id="emptyTag">Track your savings across Nigerian platforms against inflation</p>
+                <p id="emptyText">No platforms yet.</p>
+                <button type="button" class="btn fill" onclick="openAddModal()">
+                    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    <span>Add platform</span>
+                </button>
             </div>
         </section>
 
@@ -389,9 +381,12 @@
                     <button type="button" class="mo" onclick="setMonth(${index})" aria-label="${month}">${String(index + 1).padStart(2, '0')}</button>
                 `).join('');
             }
+            // Months up to the last one with an entry read in ink, later months in grey
+            const last = trendSeries().last;
             Array.from(container.children).forEach((btn, index) => {
                 const active = index === state.currentMonth;
                 btn.classList.toggle('on', active);
+                btn.classList.toggle('ink', index <= last);
                 btn.setAttribute('aria-pressed', active);
             });
         }
@@ -599,6 +594,12 @@
             return n.toLocaleString('en-NG', {minimumFractionDigits: 2, maximumFractionDigits: 2});
         }
 
+        // ₦ amount with an explicit sign: +₦1,234.00, −₦1,234.00 (U+2212 minus) or ₦0.00
+        function signedNaira(v, digits = 2) {
+            const s = Math.abs(v).toLocaleString('en-NG', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+            return (v < 0 ? '−' : v > 0 ? '+' : '') + '₦' + s;
+        }
+
         function escapeHTML(s) {
             return String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
         }
@@ -656,16 +657,14 @@
         function paintDashboard() {
             const container = document.getElementById('platformsList');
             const emptyState = document.getElementById('emptyState');
-            const ledgerHead = document.getElementById('ledgerHead');
 
             // Only show platforms that already existed by the selected month
-            const visible = state.platforms
-                .map((platform, index) => ({ platform, index }))
-                .filter(({ platform }) => platform.startMonth <= state.currentMonth);
+            const visible = state.platforms.filter(p => p.startMonth <= state.currentMonth);
+            if (!visible.some(p => p.id === openId)) openId = null;
+            if (!visible.some(p => p.id === quickId)) quickId = null;
 
             if (visible.length === 0) {
                 container.innerHTML = '';
-                ledgerHead.hidden = true;
                 emptyState.hidden = false;
                 document.getElementById('emptyText').textContent = state.platforms.length === 0
                     ? 'No platforms yet.'
@@ -676,83 +675,169 @@
             }
 
             emptyState.hidden = true;
-            ledgerHead.hidden = false;
 
             let totalBalance = 0;
             let totalInterest = 0;
-            let totalDeposits = 0;
+            visible.forEach(platform => {
+                totalBalance += calculateMonthBalance(platform, state.currentMonth);
+                totalInterest += platform.data[state.currentMonth].interest;
+            });
 
-            const rows = visible.map(({ platform, index }) => {
-                const data = platform.data[state.currentMonth];
-                const balance = calculateMonthBalance(platform, state.currentMonth);
-                const apy = calculateAPY(platform, state.currentMonth);
-                const isStart = state.currentMonth === platform.startMonth;
-                const name = escapeHTML(platform.name);
-                const type = escapeHTML(platform.type);
-
-                totalBalance += balance;
-                totalInterest += data.interest;
-                totalDeposits += data.additional;
-
-                const fromMarkup = isStart
-                    ? `from <span class="money sm"><span class="cur" aria-hidden="true">₦</span><input type="number" step="0.01" class="ul" data-k="${platform.id}:initial" value="${data.initial.toFixed(2)}" onchange="updatePlatformData('${platform.id}', 'initial', this.value)" aria-label="${name} initial balance"></span>`
-                    : `from ₦${formatMoney(data.initial)}`;
-
-                return `
-                    <div class="row">
-                        <div class="who">
-                            <span class="chip sw${(index % 3) + 1}" aria-hidden="true">${escapeHTML(getInitials(platform.name))}</span>
-                            <div class="id">
-                                <div class="nm">${name}</div>
-                                <div class="sub"><span>${type} ·</span> ${fromMarkup}</div>
-                            </div>
-                            <button type="button" class="del" data-k="${platform.id}:del" onclick="deletePlatform('${platform.id}')" aria-label="Delete ${name}">${ICON_TRASH}</button>
-                        </div>
-                        <div>
-                            <span class="mlab" aria-hidden="true">Deposit or withdraw</span>
-                            <span class="money"><span class="cur" aria-hidden="true">₦</span><input type="number" step="0.01" class="ul" data-k="${platform.id}:additional"
-                                value="${data.additional === 0 ? '' : data.additional.toFixed(2)}"
-                                onchange="updatePlatformData('${platform.id}', 'additional', this.value)"
-                                placeholder="0.00" aria-label="${name} deposit or withdrawal"></span>
-                        </div>
-                        <div>
-                            <span class="mlab" aria-hidden="true">Interest</span>
-                            <span class="money"><span class="cur" aria-hidden="true">₦</span><input type="number" step="0.01" class="ul" data-k="${platform.id}:interest"
-                                value="${data.interest === 0 ? '' : data.interest.toFixed(2)}"
-                                onchange="updatePlatformData('${platform.id}', 'interest', this.value)"
-                                placeholder="0.00" aria-label="${name} interest"></span>
-                        </div>
-                        <div class="bal">
-                            <span class="mlab" aria-hidden="true">Balance</span>
-                            <div class="figs"><span class="b">₦${formatMoney(balance)}</span>${apyMarkup(apy)}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const weightedAPY = calculateWeightedAPY(visible.map(v => v.platform), state.currentMonth);
-
-            const totalsRow = `
-                <div class="row tot">
-                    <div class="who"><div class="nm">Total</div></div>
-                    <div><span class="mlab" aria-hidden="true">Deposit or withdraw</span><span class="tv">₦${formatMoney(totalDeposits)}</span></div>
-                    <div><span class="mlab" aria-hidden="true">Interest</span><span class="tv">₦${formatMoney(totalInterest)}</span></div>
-                    <div class="bal">
-                        <span class="mlab" aria-hidden="true">Balance</span>
-                        <div class="figs"><span class="b">₦${formatMoney(totalBalance)}</span>${apyMarkup(weightedAPY)}</div>
-                    </div>
-                </div>
-            `;
-
-            container.innerHTML = rows + totalsRow;
+            container.innerHTML = visible.map(boxMarkup).join('');
+            const weightedAPY = calculateWeightedAPY(visible, state.currentMonth);
             updateSummary(totalBalance, totalInterest, weightedAPY);
         }
 
+        // Platform boxes. Which box is open is UI only: never saved, and it survives re-renders.
+        let openId = null;    // box open for editing
+        let quickId = null;   // box showing the quick deposit or withdrawal entry
+
+        function moneyField(id, field, label, value, name, extra) {
+            return `<label class="bf"><span class="lab">${label}</span><span class="money"><span class="cur" aria-hidden="true">₦</span><input type="number" step="0.01" class="in" data-k="${id}:${field}"
+                                value="${value}"
+                                onchange="updatePlatformData('${id}', '${field}', this.value)"
+                                ${extra} aria-label="${name} ${label.toLowerCase()}"></span></label>`;
+        }
+
+        function boxMarkup(platform) {
+            const id = platform.id;
+            const data = platform.data[state.currentMonth];
+            const name = escapeHTML(platform.name);
+            const type = escapeHTML(platform.type);
+
+            if (openId === id) {
+                // The opening balance is entered only in the start month; later months carry it forward
+                const opening = state.currentMonth === platform.startMonth
+                    ? moneyField(id, 'initial', 'Opening balance', data.initial.toFixed(2), name, '')
+                    : '';
+                return `
+                    <div class="box edit" data-id="${id}">
+                        <div class="ed">
+                            <span class="nm">${name}</span><span class="ty">${type}</span>
+                            ${opening}
+                            ${moneyField(id, 'additional', 'Deposit or withdraw', data.additional === 0 ? '' : data.additional.toFixed(2), name, 'placeholder="0.00"')}
+                            ${moneyField(id, 'interest', 'Interest earned', data.interest === 0 ? '' : data.interest.toFixed(2), name, 'placeholder="0.00"')}
+                            <div class="edfoot">
+                                <p class="hint">Press Enter or tap away to pack this box.</p>
+                                <button type="button" class="del" data-k="${id}:del" onclick="deletePlatform('${id}')" aria-label="Delete ${name}">${ICON_TRASH}</button>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+
+            const balance = calculateMonthBalance(platform, state.currentMonth);
+            const principal = data.initial + data.additional;
+            const rate = principal > 0 ? data.interest / principal * 100 : 0;
+            const rateText = `${rate >= 0 ? '+' : '−'}${Math.abs(rate).toFixed(2)}% this month`;
+            const [whole, decimals] = formatMoney(balance).split('.');
+            const quick = quickId !== id ? '' : `
+                        <div class="quick">
+                            <span class="money"><span class="cur" aria-hidden="true">₦</span><input type="number" step="0.01" min="0" class="in" data-k="${id}:qamt" placeholder="Amount" aria-label="Amount to deposit or withdraw, ${name}"></span>
+                            <button type="button" class="qb dep" data-k="${id}:dep" onclick="quickEntry('${id}', 1)">Deposit</button>
+                            <button type="button" class="qb wd" data-k="${id}:wd" onclick="quickEntry('${id}', -1)">Withdraw</button>
+                        </div>`;
+            return `
+                    <div class="box" data-id="${id}">
+                        <button type="button" class="pack" data-k="${id}:pack" onclick="openBox('${id}')" aria-label="Edit ${name}: balance ₦${formatMoney(balance)}, ${rateText}">
+                            <span class="nm">${name}</span><span class="ty">${type}</span>
+                            <span class="bamt">₦${whole}<span class="dec">.${decimals}</span></span>
+                            <span class="pill">${rateText}</span>
+                        </button>
+                        <button type="button" class="pm" data-k="${id}:quick" onclick="toggleQuick('${id}')" aria-expanded="${quickId === id}" aria-label="Add deposit or withdrawal to ${name}">+/−</button>${quick}
+                    </div>`;
+        }
+
+        function focusKey(key) {
+            const el = document.querySelector(`#platformsList [data-k="${key}"]`);
+            if (el) el.focus();
+        }
+
+        function openBox(id) {
+            commitPendingEdit();
+            openId = id;
+            quickId = null;
+            renderDashboard();
+            focusKey(`${id}:additional`);
+        }
+
+        function toggleQuick(id) {
+            commitPendingEdit();
+            quickId = quickId === id ? null : id;
+            openId = null;
+            renderDashboard();
+            focusKey(quickId ? `${id}:qamt` : `${id}:quick`);
+        }
+
+        // Quick entry adds to the month's existing deposit or withdrawal
+        function quickEntry(id, sign) {
+            const field = document.querySelector(`#platformsList [data-k="${id}:qamt"]`);
+            const amount = Math.abs(parseFloat(field ? field.value : '') || 0);
+            const platform = state.platforms.find(p => p.id === id);
+            quickId = null;
+            if (amount && platform) updatePlatformData(id, 'additional', platform.data[state.currentMonth].additional + sign * amount);
+            else renderDashboard();
+            focusKey(`${id}:quick`);
+        }
+
+        // Pack the open box: a field still holding an edit commits first, then focus goes back
+        // to the element it was on (or to key) in the re-rendered list
+        function packBoxes(key) {
+            if (openId === null && quickId === null) return;
+            const active = document.activeElement;
+            const keep = key || (active && active.dataset ? active.dataset.k : null);
+            commitPendingEdit();
+            openId = null;
+            quickId = null;
+            renderDashboard();
+            if (keep) focusKey(keep);
+        }
+
+        // Enter in an edit field packs the box; Enter in the quick amount deposits; Escape packs
+        document.getElementById('platformsList').addEventListener('keydown', (e) => {
+            const key = (e.target.dataset && e.target.dataset.k) || '';
+            const id = key.split(':')[0];
+            if (e.key === 'Escape' && (openId !== null || quickId !== null)) {
+                e.preventDefault();
+                packBoxes(openId !== null ? `${openId}:pack` : `${quickId}:quick`);
+            } else if (e.key === 'Enter' && key.endsWith(':qamt')) {
+                e.preventDefault();
+                quickEntry(id, 1);
+            } else if (e.key === 'Enter' && e.target.classList.contains('in')) {
+                e.preventDefault();
+                packBoxes(`${id}:pack`);
+            }
+        });
+
+        // A press outside the boxes packs them. A press inside a box is left to its click,
+        // so the focus change it causes does not pack the box first.
+        let pressInBox = false;
+        document.addEventListener('pointerdown', (e) => {
+            pressInBox = !!e.target.closest('#platformsList .box');
+            if (!pressInBox) packBoxes();
+        });
+        ['pointerup', 'pointercancel'].forEach(type => document.addEventListener(type, () => {
+            setTimeout(() => { pressInBox = false; }, 0);
+        }));
+
+        // Focus leaving the open box (Tab away) packs it. Checked once the deferred re-render has run,
+        // by platform id, because a re-render replaces the box element.
+        document.getElementById('platformsList').addEventListener('focusout', () => {
+            if (openId === null && quickId === null) return;
+            setTimeout(() => {
+                if (pressInBox) return;
+                const active = document.activeElement;
+                const box = active && active.closest ? active.closest('#platformsList .box') : null;
+                const id = box ? box.dataset.id : null;
+                if (id === null || (id !== openId && id !== quickId)) packBoxes();
+            }, 0);
+        });
+
         function updateSummary(totalBalance, totalInterest, weightedAPY) {
-            // Banner: balance with a faint decimal part, and this month's interest
+            // Balance card: balance with a faint decimal part, this month's interest, and the month chips
             const [whole, decimals] = formatMoney(totalBalance).split('.');
             document.getElementById('totalBalance').innerHTML = `₦${whole}<span class="dec">.${decimals}</span>`;
-            document.getElementById('yieldPill').textContent = `${totalInterest > 0 ? '+' : ''}₦${formatMoney(totalInterest)} yield`;
+            document.getElementById('interestLine').textContent = totalInterest ? `${signedNaira(totalInterest)} interest this month` : '';
+            renderMonthTabs();
 
             // Inflation line
             const rate = state.inflationRate;
