@@ -12,9 +12,12 @@ Changes
 - Balance and Inflation are 760px wide on desktop. Trends keeps 1120px
 - Months up to the last one with an entry read brighter in the month picker and the chart axis. No faded labels
 - Input placeholder text is more readable
+- Grey text inside the platform boxes is a little lighter, so it stays readable on the boxes' gold glow
+- The browser tab icon is solid gold to match the logo
 - Trends no longer has hover scrubbing, the crosshair or the above and below inflation shading
 Fixes
-- A withdrawal can no longer take a month's balance below zero. It is reduced to what is available, with a short message
+- No month can go below zero. A withdrawal, or lowering interest or an opening balance, is capped at the lowest value that keeps that month and every later month at zero or above, with a short message naming the month it protects. Raising a value is never capped
+- A month already below zero in data saved earlier is left as it is. Values that affect it can only stay the same or go up
 Unchanged: data model, storage key and CSV layout. A saved light-theme preference from an earlier visit is ignored
 
 ## v1.2.0 - 2026-10-06
